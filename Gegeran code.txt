@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayam Goreng GEGERAN - Bumbu Kuning Khas Nusantara</title>
+    
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F7F7F7;
+            overflow-x: hidden;
+            scroll-behavior: smooth; /* Smooth scrolling for internal anchors */
+        }
+        
+        /* Custom Yellow Color matching the vibe */
+        .bg-gegeran-yellow { background-color: #FFC000; }
+        .text-gegeran-yellow { color: #FFC000; }
+
+        /* Custom Black for text */
+        .text-gegeran-black { color: #1A1A1A; }
+        
+        /* Utility for smooth hover effects */
+        .transition-all { transition: all 0.3s ease-in-out; }
+
+        /* Custom style for the circular button (LIHAT SEMUA PILIHAN) */
+        .circle-button {
+            width: 150px;
+            height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            line-height: 1.2;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25); /* Stronger shadow */
+            cursor: pointer;
+        }
+
+        /* Style untuk tombol kembali/navigasi yang menonjol */
+        .nav-button {
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        .nav-button:hover {
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* --- CHICKEN FOLLOWER STYLES (Kept for continuity) --- */
+        #chicken-wrapper {
+            position: relative;
+            width: 200px; 
+            height: 250px;
+        }
+        #body {
+            width: 100%;
+            height: 100%;
+            border-radius: 60px / 75px; 
+            background: linear-gradient(180deg, #ffc000 0%, #ff8c00 100%);
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.3), 
+                inset 0 10px 10px rgba(255, 255, 255, 0.4); 
+            position: absolute;
+            top: 0;
+        }
+        #comb {
+            width: 30px;
+            height: 60px;
+            background: linear-gradient(0deg, #ff6347 0%, #ff0000 100%); 
+            border-radius: 50%;
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: inset 0 -5px 5px rgba(0, 0, 0, 0.2);
+        }
+        #eyes-container {
+            position: absolute;
+            width: 120px;
+            top: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10; 
+            display: flex;
+            justify-content: space-between;
+        }
+        .eye {
+            width: 25px;
+            height: 25px;
+            background-color: white;
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .pupil {
+            width: 12px;
+            height: 12px;
+            background-color: black;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transform-origin: 50% 50%;
+        }
+        #beak {
+            width: 30px;
+            height: 15px;
+            background-color: #ff6a00; 
+            border-radius: 50%;
+            position: absolute;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: inset 0 -2px 2px rgba(0, 0, 0, 0.2);
+        }
+        .wing {
+            width: 15px;
+            height: 40px;
+            background-color: #ffd700;
+            border-radius: 50%;
+            position: absolute;
+            top: 150px;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+        }
+        #wing-left { left: -10px; transform: rotate(-30deg); }
+        #wing-right { right: -10px; transform: rotate(30deg); }
+        .foot {
+            width: 25px;
+            height: 10px;
+            background-color: #ff6a00;
+            border-radius: 50%;
+            position: absolute;
+            bottom: -5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        #foot-left { left: 30px; }
+        #foot-right { right: 30px; }
+    </style>
+</head>
+<body class="text-gegeran-black">
+
+    <!-- Navbar --><nav class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <span class="text-2xl font-black text-gegeran-black uppercase cursor-pointer" onclick="showPage('home-page')">GEGERAN</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="text-gray-600 hover:text-gegeran-yellow transition-all">Tentang Kami</a>
+                    <a href="#menu" class="text-gray-600 hover:text-gegeran-yellow transition-all">Menu</a>
+                    <a href="#testimony" class="text-gray-600 hover:text-gegeran-yellow transition-all">Testimoni</a>
+                    <a href="#location" class="text-gray-600 hover:text-gegeran-yellow transition-all">Lokasi</a>
+                </div>
+                <div class="hidden md:block">
+                  <button 
+    onclick="document.getElementById('bottomOfPage').scrollIntoView({ behavior: 'smooth' })" 
+    class="bg-gegeran-yellow text-gegeran-black font-semibold py-2 px-6 rounded-full hover:shadow-lg transition-all shadow-md">
+    Order Sekarang
+</button>
+
+                </div>
+                <!-- Mobile Menu Button --><button class="md:hidden p-2 text-gegeran-black hover:text-gegeran-yellow" onclick="document.getElementById('mobile-menu').classList.toggle('hidden');">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu --><div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200">
+            <a href="#about" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100">Tentang Kami</a>
+            <a href="#menu" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100">Menu</a>
+            <a href="#testimony" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100">Testimoni</a>
+            <a href="#location" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100">Lokasi</a>
+            <div class="p-4">
+                <button class="w-full bg-gegeran-yellow text-gegeran-black font-semibold py-2 rounded-full shadow-md">
+                    Order Sekarang
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- ============================================== -->
+    <!-- HOME PAGE CONTENT (ID: home-page) -->
+    <!-- ============================================== -->
+    <div id="home-page">
+
+        <!-- 1. Hero Section -->
+        <section id="hero-section" class="py-24 md:py-36 text-gegeran-black mb-16 shadow-xl bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    
+                    <!-- Left Column: Text & CTA -->
+                    <div class="text-left">
+                        <h1 class="text-5xl md:text-7xl font-extrabold mb-4 leading-tight">
+                            GURIH, RENYAH, MERESAP.
+                        </h1>
+                        <p class="text-xl md:text-2xl font-light mb-8 max-w-2xl">
+                            Ayam Goreng Bumbu Kuning Khas Nusantara. Kelezatan rumahan dengan Sambal Pedas Nagih!
+                        </p>
+                        <div class="flex space-x-4">
+                            <!-- TOMBOL CEK MENU LENGKAP (Memanggil JS) -->
+                            <button onclick="showPage('menu-page')" class="bg-gegeran-yellow text-gegeran-black font-bold py-3 px-8 rounded-full text-lg hover:shadow-2xl transition-all shadow-lg nav-button">
+                                CEK MENU LENGKAP
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Chicken Follower Animation -->
+                    <div class="flex justify-center lg:justify-start mt-12 lg:mt-0 lg:ml-20"> 
+                        <div id="chicken-wrapper" class="scale-90 lg:scale-100">
+                            <!-- Main Body & Features -->
+                            <div id="body"></div>
+                            <div id="comb"></div>
+                            <div class="wing" id="wing-left"></div>
+                            <div class="wing" id="wing-right"></div>
+                            <div class="foot" id="foot-left"></div>
+                            <div class="foot" id="foot-right"></div>
+                            <div id="beak"></div>
+                            
+                            <!-- Eyes -->
+                            <div id="eyes-container">
+                                <div class="eye" id="eye-left">
+                                    <div class="pupil" id="pupil-left"></div>
+                                </div>
+                                <div class="eye" id="eye-right">
+                                    <div class="pupil" id="pupil-right"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. About/Keunggulan Section -->
+        <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-center mb-12">
+                Kenapa GEGERAN? <span class="text-gegeran-yellow">Bikin Nagih!</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border-t-4 border-gegeran-yellow hover:shadow-xl transition-all">
+                    <div class="text-4xl mb-4 text-gegeran-yellow">🌶️</div>
+                    <h3 class="text-xl font-bold mb-3">Sambal Khas Pedas Nagih</h3>
+                    <p class="text-gray-600">Disajikan dengan sambal terasi dan sambal matah spesial yang diracik fresh setiap hari. Dijamin bikin keringatan!</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border-t-4 border-gegeran-yellow hover:shadow-xl transition-all">
+                    <div class="text-4xl mb-4 text-gegeran-yellow">🍗</div>
+                    <h3 class="text-xl font-bold mb-3">Bumbu Kuning Meresap Sempurna</h3>
+                    <p class="text-gray-600">Ayam diungkep dengan bumbu kuning kaya rempah, lalu digoreng hingga renyah di luar, empuk di dalam.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border-t-4 border-gegeran-yellow hover:shadow-xl transition-all">
+                    <div class="text-4xl mb-4 text-gegeran-yellow">🏡</div>
+                    <h3 class="text-xl font-bold mb-3">Konsep Rumahan Modern</h3>
+                    <p class="text-gray-600">Cita rasa tradisional diolah dengan standar kebersihan tinggi dan disajikan dengan pelayanan yang cepat.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Menu Section -->
+        <section id="menu" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 bg-white rounded-3xl shadow-2xl my-16">
+            <div class="text-center mb-12">
+                <span class="text-gegeran-yellow font-bold uppercase tracking-widest">Favorit Kami</span>
+                <h2 class="text-4xl md:text-5xl font-extrabold mt-2">
+                    Menu Utama GEGERAN
+                </h2>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Menu Description Card -->
+                <div class="space-y-6">
+                    <div class="p-6 rounded-2xl bg-gegeran-yellow shadow-xl">
+                        <h3 class="text-3xl font-black mb-2 text-gegeran-black">Ayam Goreng Bumbu Kuning</h3>
+                        <p class="text-lg text-gegeran-black">
+                            Ayam pejantan pilihan, diungkep dalam bumbu kuning rempah kaya rasa, lalu digoreng *crispy*. Gurihnya meresap sampai tulang!
+                        </p>
+                        <ul class="mt-4 space-y-2 text-gegeran-black font-semibold">
+                            <li>✅ Paha / Dada (25k)</li>
+                            <li>✅ Ayam Geprek (Level 1-5)</li>
+                        </ul>
+                        
+                        <!-- TOMBOL LINGKARAN (Memanggil JS) -->
+                        <div class="inline-block mt-8">
+                            <button onclick="showPage('menu-page')" class="bg-gegeran-yellow text-gegeran-black font-bold py-3 px-8 rounded-full text-lg hover:shadow-2xl transition-all shadow-lg nav-button">
+                                LIHAT SEMUA PILIHAN
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Additional Menu -->
+                    <div class="p-6 rounded-2xl bg-gray-100 shadow-lg">
+                        <h3 class="text-2xl font-bold mb-2">Pelengkap & Nasi Uduk</h3>
+                        <p class="text-gray-600">Tambahkan Tahu, Tempe, Ati Ampela, Sayur Asem, atau Nasi Uduk khas Gegeran.</p>
+                    </div>
+                </div>
+
+                <!-- Menu Image Placeholder/Display -->
+                <div class="rounded-3xl shadow-2xl overflow-hidden bg-white">
+                    <div class="p-8">
+                        <h3 class="text-3xl font-extrabold mb-6 border-b pb-3 border-gegeran-yellow">DAFTAR MENU RINGKAS</h3>
+                        <div class="grid grid-cols-2 gap-y-4">
+                            <div class="col-span-2 flex items-start space-x-4 mb-4">
+                                <!-- Menggunakan Content Fetcher URL untuk SRC gambar -->
+                                <div class="w-1/3 flex-shrink-0">
+                                    <img 
+                                        src="uploaded:image_e584b4.png-f323b8d4-4d12-4bc4-bae7-d7c3d32178d4" 
+                                        onerror="this.onerror=null;this.src='https://placehold.co/150x150/FFC000/1A1A1A?text=Menu+Ayam'" 
+                                        alt="Ayam Goreng" 
+                                        class="rounded-lg shadow-md"
+                                    >
+                                </div>
+                                <div class="w-2/3">
+                                    <p class="text-xl font-bold">AYAM GORENG</p>
+                                    <p class="text-gray-600">Paha / Dada</p>
+                                </div>
+                            </div>
+
+                            <div class="col-span-2 text-sm text-gray-500 italic">
+                                *Untuk melihat detail lengkap, silakan klik tombol di samping.
+                            </div>
+                            <div class="col-span-1">
+                                <p class="font-bold">Sambal & Pelengkap</p>
+                                <ul class="list-disc list-inside text-gray-700 ml-2">
+                                    <li>Sambal Terasi</li>
+                                    <li>Sambal Matah</li>
+                                    <li>Tahu/Tempe</li>
+                                </ul>
+                            </div>
+                            <div class="col-span-1">
+                                <p class="font-bold">Nasi & Sayuran</p>
+                                <ul class="list-disc list-inside text-gray-700 ml-2">
+                                    <li>Nasi Uduk Gegeran</li>
+                                    <li>Nasi Putih</li>
+                                    <li>Sayur Asem</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Testimoni Section -->
+        <section id="testimony" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-center mb-12">
+                Apa Kata Mereka?
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition-all">
+                    <p class="text-2xl mb-4 text-gegeran-yellow">★★★★★</p>
+                    <p class="text-gray-700 italic mb-4">"Ayamnya empuk banget, bumbunya meresap sampai ke dalam. Sambal matahnya juara! Porsi pas untuk makan malam keluarga."</p>
+                    <p class="font-bold text-gegeran-black">- Sarah P. (Gading Serpong)</p>
+                </div>
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition-all">
+                    <p class="text-2xl mb-4 text-gegeran-yellow">★★★★★</p>
+                    <p class="text-gray-700 italic mb-4">"Nasi uduknya wangi, ayam gepreknya pedas mantap. Pelayanan cepat dan tempatnya bersih, nyaman untuk makan di tempat."</p>
+                    <p class="font-bold text-gegeran-black">- Bima R. (Food Blogger)</p>
+                </div>
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition-all">
+                    <p class="text-2xl mb-4 text-gegeran-yellow">★★★★★</p>
+                    <p class="text-gray-700 italic mb-4">"Selalu pesan antar saat lembur. Crispy-nya tahan lama, dan packaging-nya rapi. The best ayam goreng bumbu kuning di Serpong!"</p>
+                    <p class="font-bold text-gegeran-black">- Jessica T. (Karyawan Swasta)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Location Section (Call-to-Action) -->
+        <section id="location" class="bg-gegeran-black text-black py-20 mt-16 rounded-t-3xl shadow-inner">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-4xl font-extrabold mb-4">
+                    Kunjungi Kami di Gading Serpong!
+                </h2>
+                <p class="text-xl mb-8 font-light text-gray-300">
+                    Suasana hangat, kasual, dan ramah keluarga. Kami tunggu kedatangan Anda!
+                </p>
+                
+                <div class="max-w-xl mx-auto bg-white text-gegeran-black p-6 rounded-xl shadow-2xl">
+                    <p class="font-semibold text-lg mb-2">📍 Ayam Goreng GEGERAN</p>
+                    <p class="text-gray-700 mb-4">Ruko Paramount Center Blok A No. 10, Gading Serpong, Tangerang</p>
+                    
+                    <div class="flex flex-col md:flex-row justify-center space-y-4 md:space-y-0 md:space-x-4">
+                        <button class="bg-gegeran-yellow text-gegeran-black font-bold py-3 px-6 rounded-full hover:shadow-xl transition-all shadow-md w-full md:w-auto">
+<a href="https://maps.app.goo.gl/SDTMYjiZdtFyTJbP7">
+                            Lihat di Google Maps
+ <button class="bg-gegeran-yellow text-gegeran-black font-bold py-3 px-6 rounded-full hover:shadow-xl transition-all shadow-md w-full md:w-auto">
+<a href="https://maps.app.goo.gl/SDTMYjiZdtFyTJbP7">
+                            Lihat di Google Maps
+ <button class="bg-gegeran-yellow text-gegeran-black font-bold py-3 px-6 rounded-full hover:shadow-xl transition-all shadow-md w-full md:w-auto">
+<a href="https://maps.app.goo.gl/SDTMYjiZdtFyTJbP7">
+                            Lihat di Google Maps
+                        </button></a>
+                        
+                    </div>
+                </div>
+            </div>
+        </section>
+<div id="bottomOfPage"></div>
+        <!-- Footer -->
+        <footer class="bg-gegeran-black py-8">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-400 text-sm">
+                <p>&copy; 2024 Ayam Goreng GEGERAN. All rights reserved.</p>
+                <p class="mt-2">Kuliner Indonesia | Gading Serpong | Ayam Bumbu Kuning</p>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- ============================================== -->
+    <!-- MENU LENGKAP PAGE CONTENT (ID: menu-page) -->
+    <!-- ============================================== -->
+    <div id="menu-page" class="hidden min-h-screen pt-16">
+        <main class="w-full max-w-4xl mx-auto px-4">
+            <div class="flex justify-between items-center mb-6">
+                <h1 class="text-3xl font-extrabold text-gegeran-black">MENU LENGKAP</h1>
+                
+                <!-- Tombol Kembali (Teks Hitam) -->
+                <button onclick="showPage('home-page')" class="nav-button bg-gegeran-yellow text-gegeran-black font-semibold py-2 px-6 rounded-full text-sm hover:bg-gegeran-yellow/80">
+                    ← KEMBALI KE BERANDA
+                </button>
+            </div>
+
+            <div class="bg-white p-4 sm:p-8 rounded-xl shadow-2xl">
+                <h2 class="text-2xl font-bold mb-4 text-center text-gegeran-yellow">Daftar Harga & Pilihan</h2>
+                
+                <!-- Gambar Menu LENGKAP - Menggunakan gambar yang baru Anda unggah -->
+                <div class="flex justify-center">
+                    <img src="gegeran1.png"width="300"height"="200"
+                       
+                        class="w-full max-w-3xl h-auto rounded-lg shadow-xl border-4 border-gegeran-yellow"
+                    >
+                </div>
+
+                <p class="text-center text-gray-500 mt-6 text-sm">
+                    *Menu ini mencakup Ayam Goreng, Pelengkap, Nasi, dan Sayuran. Harga dalam ribuan Rupiah (K).
+                </p>
+            </div>
+
+            <!-- Tombol Kembali di bagian bawah (untuk kemudahan navigasi mobile) -->
+            <div class="mt-8 text-center">
+                <button onclick="showPage('home-page')" class="nav-button bg-gegeran-yellow text-gegeran-black font-bold py-3 px-8 rounded-full text-lg shadow-xl">
+                    <span class="mr-2">🏠</span> KEMBALI
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- JAVASCRIPT & LOGIC -->
+    <!-- ============================================== -->
+    <script>
+        // FUNCTION TO TOGGLE PAGE VISIBILITY
+        function showPage(pageId) {
+            const homePage = document.getElementById('home-page');
+            const menuPage = document.getElementById('menu-page');
+
+            if (pageId === 'home-page') {
+                homePage.classList.remove('hidden');
+                menuPage.classList.add('hidden');
+                // Scroll to the top when navigating back to home
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (pageId === 'menu-page') {
+                homePage.classList.add('hidden');
+                menuPage.classList.remove('hidden');
+                // Scroll to the top when navigating to the menu page
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // --- CHICKEN FOLLOWER JS ---
+        const leftPupil = document.getElementById('pupil-left');
+        const rightPupil = document.getElementById('pupil-right');
+        const leftEye = document.getElementById('eye-left');
+        const rightEye = document.getElementById('eye-right');
+
+        function getEyeCenter(eyeElement) {
+            const rect = eyeElement.getBoundingClientRect();
+            return {
+                x: rect.left + rect.width / 2,
+                y: rect.top + rect.height / 2
+            };
+        }
+
+        document.addEventListener('mousemove', (event) => {
+            // Only run if we are on the home page (where the chicken is visible)
+            if (document.getElementById('menu-page').classList.contains('hidden')) {
+                if (!leftPupil || !rightPupil || !leftEye || !rightEye) return;
+
+                const mouseX = event.clientX;
+                const mouseY = event.clientY;
+                const moveRadius = 4;
+
+                // Left Eye Tracking
+                const leftCenter = getEyeCenter(leftEye);
+                const angleLeft = Math.atan2(mouseY - leftCenter.y, mouseX - leftCenter.x);
+                const pupilX = Math.cos(angleLeft) * moveRadius;
+                const pupilY = Math.sin(angleLeft) * moveRadius;
+                leftPupil.style.transform = `translate(-50%, -50%) translate(${pupilX}px, ${pupilY}px)`;
+
+                // Right Eye Tracking
+                const rightCenter = getEyeCenter(rightEye);
+                const angleRight = Math.atan2(mouseY - rightCenter.y, mouseX - rightCenter.x);
+                const pupilXRight = Math.cos(angleRight) * moveRadius;
+                const pupilYRight = Math.sin(angleRight) * moveRadius;
+                rightPupil.style.transform = `translate(-50%, -50%) translate(${pupilXRight}px, ${pupilYRight}px)`;
+            }
+        });
+    </script>
+
+</body>
+</html>
